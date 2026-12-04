@@ -1,0 +1,28 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - build
+      - -t
+      - gcr.io/$PROJECT_ID/morning-notes-mcp:latest
+      - .
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [push, 'gcr.io/$PROJECT_ID/morning-notes-mcp:latest']
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - morning-notes-mcp
+      - --image=gcr.io/$PROJECT_ID/morning-notes-mcp:latest
+      - --region=us-west1
+      - --platform=managed
+      - --allow-unauthenticated
+      - --port=8080
+      - --memory=1Gi
+      - --cpu=1
+      - --set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCP_LOCATION=global,GEMINI_MODEL_ID=gemini-3.5-flash-lite,PERPLEXITY_MCP_URL=https://rebalance-mcp-675909555324.us-west1.run.app/sse
+
+images:
+  - gcr.io/$PROJECT_ID/morning-notes-mcp:latest

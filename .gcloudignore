@@ -1,0 +1,7 @@
+.gcloudignore
+.git
+.gitignore
+myenv3/
+__pycache__/
+*.pyc
+.env

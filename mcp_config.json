@@ -1,0 +1,8 @@
+{
+    "servers": {
+        "perplexity": {
+            "type": "sse",
+            "url": "${PERPLEXITY_MCP_URL}"
+        }
+    }
+}
